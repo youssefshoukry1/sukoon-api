@@ -24,6 +24,7 @@ const createOrder = async (req, res) => {
       location,
       productId: product._id,
       productName: product.name,
+      productSize: product.size,
       optionNumber: product.optionNumber,
       unitPrice: product.price,
       quantity,
