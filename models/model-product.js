@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema({
+  optionNumber: { type: Number },
   name: { type: String, required: true },
   subtitle: { type: String },
   price: { type: Number, required: true },

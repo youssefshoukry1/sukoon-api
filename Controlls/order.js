@@ -4,23 +4,30 @@ const Product = require('../models/model-product');
 // Create a new order
 const createOrder = async (req, res) => {
   try {
-    const { customerName, phoneNumber, location, quantity, paymentMethod, totalPrice } = req.body;
+    const { customerName, phoneNumber, location, quantity = 1, paymentMethod, productId } = req.body;
     
     // Basic validation
     if (!customerName || !phoneNumber || !location) {
       return res.status(400).json({ success: false, message: "Name, phone, and location are required." });
     }
 
-    const orderQuantity = quantity || 1;
-    // Use totalPrice from frontend (already includes shipping cost)
-    const finalPrice = totalPrice || 0;
+    if (typeof productId !== 'string' || !/^[a-f\d]{24}$/i.test(productId) ||
+        !Number.isSafeInteger(quantity) || quantity < 1) {
+      return res.status(400).json({ success: false, message: 'Choose a product and a valid quantity.' });
+    }
+    const product = await Product.findOne({ _id: productId, isActive: true });
+    if (!product) return res.status(404).json({ success: false, message: 'Product unavailable.' });
 
     const order = new Order({
       customerName,
       phoneNumber,
       location,
-      quantity: orderQuantity,
-      totalPrice: finalPrice,
+      productId: product._id,
+      productName: product.name,
+      optionNumber: product.optionNumber,
+      unitPrice: product.price,
+      quantity,
+      totalPrice: product.price * quantity + 50,
       paymentMethod
     });
 

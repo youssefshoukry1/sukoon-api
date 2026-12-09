@@ -13,11 +13,11 @@ const getAllProducts = async (req, res) => {
 // Create a product (For admin)
 const createProduct = async (req, res) => {
   try {
-    const { name, subtitle, price, image, stock } = req.body;
+    const { name, subtitle, price, image, stock, subImages } = req.body;
     if(!name || !price) {
       return res.status(400).json({ success: false, message: "Name and Price are required" });
     }
-    const product = new Product({ name, subtitle, price, image, stock });
+    const product = new Product({ name, subtitle, price, image, stock, subImages });
     await product.save();
     res.status(201).json({ success: true, data: product });
   } catch (error) {

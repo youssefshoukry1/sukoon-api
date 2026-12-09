@@ -1,6 +1,10 @@
 const mongoose = require('mongoose');
 
 const orderSchema = new mongoose.Schema({
+  productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
+  productName: { type: String, required: true },
+  optionNumber: Number,
+  unitPrice: { type: Number, required: true },
   customerName: { type: String, required: true },
   phoneNumber: { type: String, required: true },
   location: { type: String, required: true },
