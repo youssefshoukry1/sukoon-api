@@ -10,8 +10,8 @@ async function seedCushions() {
     $set: { optionNumber: 1, size: '32 × 22 cm', image: '/new_product/sukoon-bag-orange.webp' },
     $setOnInsert: { name: 'الخيار ١', price: 297 }
   }, { upsert: true });
-  await Product.updateOne({ _id: curvedId }, { $set: { name: 'Sukoon Max', size: '43 × 34 cm' }, $setOnInsert: {
-    optionNumber: 2, image: '/new_product/newproduct2-orange.webp', price: 297
+  await Product.updateOne({ _id: curvedId }, { $set: { name: 'Sukoon Max', size: '43 × 34 cm', price: 750 }, $setOnInsert: {
+    optionNumber: 2, image: '/new_product/newproduct2-orange.webp'
   } }, { upsert: true });
 }
 
